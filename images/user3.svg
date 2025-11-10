@@ -1,0 +1,55 @@
+<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg">
+  <!-- 圆形背景 -->
+  <circle cx="100" cy="100" r="100" fill="#C8E6C9"/>
+  
+  <!-- 脸型轮廓 -->
+  <circle cx="100" cy="110" r="60" fill="#81C784"/>
+  
+  <!-- 眼睛 -->
+  <!-- 左眼 -->
+  <ellipse cx="80" cy="90" rx="8" ry="12" fill="#FFFFFF"/>
+  <circle cx="78" cy="90" r="4" fill="#263238"/>
+  
+  <!-- 右眼 -->
+  <ellipse cx="120" cy="90" rx="8" ry="12" fill="#FFFFFF"/>
+  <circle cx="118" cy="90" r="4" fill="#263238"/>
+  
+  <!-- 高光 -->
+  <circle cx="82" cy="88" r="2" fill="#FFFFFF"/>
+  <circle cx="122" cy="88" r="2" fill="#FFFFFF"/>
+  
+  <!-- 眉毛 -->
+  <path d="M70,75 Q80,70 90,75" fill="none" stroke="#2E7D32" stroke-width="3" stroke-linecap="round"/>
+  <path d="M110,75 Q120,70 130,75" fill="none" stroke="#2E7D32" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- 微笑嘴巴 - 露齿笑 -->
+  <path d="M75,130 Q100,145 125,130" fill="none" stroke="#388E3C" stroke-width="3" stroke-linecap="round"/>
+  <path d="M80,130 Q100,135 120,130" fill="#FFFFFF"/>
+  <path d="M82,130 Q100,135 118,130" fill="none" stroke="#388E3C" stroke-width="1.5"/>
+  
+  <!-- 牙齿 -->
+  <rect x="85" y="130" width="30" height="4" rx="2" ry="2" fill="#FFFFFF"/>
+  
+  <!-- 腮红 -->
+  <circle cx="65" cy="110" r="12" fill="#E8F5E9" opacity="0.5"/>
+  <circle cx="135" cy="110" r="12" fill="#E8F5E9" opacity="0.5"/>
+  
+  <!-- 头发 - 女性发型 -->
+  <!-- 刘海 -->
+  <path d="M50,60 Q80,30 100,40 T150,60" fill="#5D4037"/>
+  
+  <!-- 长发 -->
+  <path d="M50,60 L35,100 C30,150 40,180 50,190" fill="#5D4037"/>
+  <path d="M150,60 L165,100 C170,150 160,180 150,190" fill="#5D4037"/>
+  
+  <!-- 头顶 -->
+  <path d="M80,30 Q100,10 120,30" fill="#5D4037"/>
+  <circle cx="100" cy="20" r="25" fill="#5D4037"/>
+  
+  <!-- 马尾辫 -->
+  <path d="M100,190 Q100,210 100,220" stroke="#5D4037" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="100" cy="220" r="10" fill="#5D4037"/>
+  
+  <!-- 发带 -->
+  <path d="M70,60 Q100,55 130,60" fill="none" stroke="#FFD54F" stroke-width="5" stroke-linecap="round"/>
+</svg>

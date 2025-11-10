@@ -1,0 +1,66 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景 - 渐变色 -->
+  <defs>
+    <linearGradient id="brandBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A6FA5" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#34568B" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="softShadow">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10"/>
+      <feOffset dx="2" dy="2" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.3"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <rect width="800" height="600" fill="url(#brandBg)"/>
+  
+  <!-- 装饰波浪图案 -->
+  <path d="M0,500 Q200,450 400,500 T800,500 L800,600 L0,600 Z" fill="#FFFFFF" opacity="0.1"/>
+  <path d="M0,550 Q200,520 400,550 T800,550 L800,600 L0,600 Z" fill="#FFFFFF" opacity="0.05"/>
+  
+  <!-- 品牌标志区域 -->
+  <g transform="translate(400, 200)" filter="url(#softShadow)">
+    <!-- 品牌名称 -->
+    <text x="0" y="0" font-family="'Arial', sans-serif" font-size="64" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Horizon Home</text>
+    
+    <!-- 品牌口号 -->
+    <text x="0" y="60" font-family="'Arial', sans-serif" font-size="24" text-anchor="middle" fill="#F8F9FA" opacity="0.9">Creating a Healthier Home Experience</text>
+    
+    <!-- 分隔线 -->
+    <line x1="-150" y1="30" x2="150" y2="30" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+  </g>
+  
+  <!-- 品牌故事图标元素 -->
+  <g transform="translate(200, 350)">
+    <circle cx="0" cy="0" r="60" fill="#FFFFFF" opacity="0.1"/>
+    <path d="M-25,-25 L25,25 M25,-25 L-25,25" stroke="#FFFFFF" stroke-width="3" opacity="0.5"/>
+    <text x="0" y="100" font-family="'Arial', sans-serif" font-size="16" text-anchor="middle" fill="#FFFFFF">Natural Materials</text>
+  </g>
+  
+  <g transform="translate(400, 350)">
+    <circle cx="0" cy="0" r="60" fill="#FFFFFF" opacity="0.1"/>
+    <path d="M-20,0 A20,20 0 1,1 20,0" stroke="#FFFFFF" stroke-width="3" opacity="0.5" fill="none"/>
+    <text x="0" y="100" font-family="'Arial', sans-serif" font-size="16" text-anchor="middle" fill="#FFFFFF">Technological Innovation</text>
+  </g>
+  
+  <g transform="translate(600, 350)">
+    <circle cx="0" cy="0" r="60" fill="#FFFFFF" opacity="0.1"/>
+    <path d="M-25,-15 L25,-15 L25,-5 L-5,-5 L-5,15 L-15,15 L-15,5 L-25,5 Z" fill="#FFFFFF" opacity="0.5"/>
+    <text x="0" y="100" font-family="'Arial', sans-serif" font-size="16" text-anchor="middle" fill="#FFFFFF">Environmental Philosophy</text>
+  </g>
+  
+  <!-- 品牌故事简介 -->
+  <text x="400" y="480" font-family="'Arial', sans-serif" font-size="14" text-anchor="middle" fill="#F8F9FA" opacity="0.8" width="600">
+    <tspan x="400" dy="0">Horizon Home is dedicated to the perfect integration of nature and technology, providing healthy and comfortable living environments for modern families.</tspan>
+    <tspan x="400" dy="20">Our diatomaceous earth mats are crafted with premium natural diatomite, with each product embodying our unwavering pursuit of quality.</tspan>
+  </text>
+  
+  <!-- 底部装饰 -->
+  <rect x="350" y="550" width="100" height="1" fill="#FFFFFF" opacity="0.5"/>
+</svg>

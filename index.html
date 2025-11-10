@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Home - Diatomaceous Earth Mat Experts</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+        <script>
+            // 产品图片切换功能
+            function changeProductImage(productId, imageIndex) {
+                // 更新主图
+                const imageElement = document.getElementById(`${productId}-image`);
+                imageElement.src = `images/${productId}_${imageIndex}.jpg`;
+                
+                // 更新缩略图状态
+                const buttons = imageElement.parentElement.querySelector('div').querySelectorAll('button');
+                buttons.forEach((btn, index) => {
+                    if (index + 1 === imageIndex) {
+                        btn.classList.remove('bg-gray-300');
+                        btn.classList.add('bg-primary');
+                    } else {
+                        btn.classList.remove('bg-primary');
+                        btn.classList.add('bg-gray-300');
+                    }
+                });
+            }
+            
+            // 移动端菜单切换
+            document.addEventListener('DOMContentLoaded', function() {
+                const menuButton = document.getElementById('mobile-menu-button');
+                const menuContent = document.getElementById('mobile-menu-content');
+                
+                if (menuButton && menuContent) {
+                    menuButton.addEventListener('click', function() {
+                        menuContent.classList.toggle('hidden');
+                    });
+                }
+            });
+        </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4A6FA5',
+                        secondary: '#F4F9FD',
+                        accent: '#FF8A65',
+                        neutral: '#F5F5F5',
+                        dark: '#2D3748',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .hover-lift {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .hover-lift:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-dark bg-white">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-sm shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="#" class="text-2xl font-bold text-primary flex items-center space-x-2">
+                <i class="fa fa-leaf" aria-hidden="true"></i>
+                <span>Horizon Home</span>
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-dark hover:text-primary transition-colors">Home</a>
+                <a href="#products" class="text-dark hover:text-primary transition-colors">Products</a>
+                <a href="#features" class="text-dark hover:text-primary transition-colors">Features</a>
+                <a href="#about" class="text-dark hover:text-primary transition-colors">About Us</a>
+                <a href="#contact" class="text-dark hover:text-primary transition-colors">Contact</a>
+            </nav>
+            
+            <!-- 购物车和菜单按钮 -->
+            <div class="flex items-center space-x-4">
+                <button class="text-dark hover:text-primary transition-colors">
+                    <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+                    <span class="ml-1 text-sm font-medium">0</span>
+                </button>
+                <button id="menu-toggle" class="md:hidden text-dark hover:text-primary transition-colors">
+                    <i class="fa fa-bars text-xl" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#home" class="text-dark hover:text-primary py-2 transition-colors">Home</a>
+                <a href="#products" class="text-dark hover:text-primary py-2 transition-colors">Products</a>
+                <a href="#features" class="text-dark hover:text-primary py-2 transition-colors">Features</a>
+                <a href="#about" class="text-dark hover:text-primary py-2 transition-colors">About Us</a>
+                <a href="#contact" class="text-dark hover:text-primary py-2 transition-colors">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="pt-32 pb-20 md:pt-40 md:pb-32 bg-secondary overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <h1 class="text-[clamp(1.5rem,3vw,2rem)] font-bold leading-tight text-dark mb-6">
+                        Say Goodbye to Slippery Bathrooms<br>
+                        <span class="text-primary">Enjoy a Dry Experience</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-lg">
+                        Horizon diatomaceous earth mats use natural diatomite material, absorbing water in 1 second,
+                        drying quickly, effectively preventing slips, making your bathroom safer and more comfortable.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#products" class="px-8 py-4 bg-primary text-white font-medium rounded-lg text-center hover:bg-primary/90 transition-all shadow-lg hover:shadow-xl">
+                            Shop Now
+                        </a>
+                        <a href="#features" class="px-8 py-4 border-2 border-primary text-primary font-medium rounded-lg text-center hover:bg-primary/5 transition-all">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+            <div class="relative">
+                <img src="images/main_1.jpg" alt="Horizon Diatomaceous Earth Mat" class="w-full h-auto rounded-xl shadow-2xl hover-lift">
+            </div>
+        </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品特点 -->
+    <section id="features" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(2rem,4vw,3rem)] font-bold text-dark mb-4">Why Choose Horizon Mats?</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Our diatomaceous earth mats combine innovative technology with premium materials to bring you a new bathroom experience
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 特点卡片 1 -->
+                <div class="bg-neutral rounded-xl p-8 text-center hover-lift">
+                    <div class="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-tint text-2xl" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Super Fast Water Absorption</h3>
+                    <p class="text-gray-600">
+                        Made from natural diatomite, it can absorb large amounts of water in 1 second, keeping bathroom floors dry
+                    </p>
+                </div>
+                
+                <!-- 特点卡片 2 -->
+                <div class="bg-neutral rounded-xl p-8 text-center hover-lift">
+                    <div class="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-ban text-2xl" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Mold & Bacteria Resistant</h3>
+                    <p class="text-gray-600">
+                        The quick-drying feature effectively inhibits the growth of bacteria and mold, keeping the bathroom clean and hygienic
+                    </p>
+                </div>
+                
+                <!-- 特点卡片 3 -->
+                <div class="bg-neutral rounded-xl p-8 text-center hover-lift">
+                    <div class="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-shield text-2xl" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Safe & Anti-Slip</h3>
+                    <p class="text-gray-600">
+                        Non-slip bottom design effectively prevents slipping, protecting family safety, especially suitable for elderly and children
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 技术原理 -->
+            <div class="mt-20 bg-secondary rounded-2xl p-10 md:p-16">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                        <img src="images/product3_5.jpg" alt="Diatomite Technology Principle" class="w-full h-auto rounded-lg shadow-lg">
+                    </div>
+                    <div class="md:w-1/2">
+                        <h3 class="text-2xl font-bold mb-6">Natural Diatomite Technology</h3>
+                        <p class="text-gray-600 mb-6">
+                            Diatomite is a natural mineral formed from the fossils of single-celled algae millions of years ago. Its unique porous structure gives it super water absorption capacity, capable of absorbing 2-3 times its own weight in water.
+                        </p>
+                        <p class="text-gray-600 mb-8">
+                            Horizon mats undergo special processing to preserve the natural properties of diatomite while increasing durability and aesthetics, bringing you a healthy and comfortable bathroom experience.
+                        </p>
+                        <ul class="space-y-4">
+                            <li class="flex items-center">
+                                <i class="fa fa-check-circle text-primary mr-3" aria-hidden="true"></i>
+                                <span>100% natural materials, eco-friendly and harmless</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fa fa-check-circle text-primary mr-3" aria-hidden="true"></i>
+                                <span>No frequent cleaning required, long service life</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fa fa-check-circle text-primary mr-3" aria-hidden="true"></i>
+                                <span>Simple design, complements various bathroom styles</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Series -->
+    <section id="products" class="py-20 bg-neutral">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(2rem,4vw,3rem)] font-bold text-dark mb-4">Explore Our Product Series</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Multiple sizes and colors to meet the needs of different bathroom spaces
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 产品卡片 1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg hover-lift">
+                    <div class="relative">
+                        <img id="product1-image" src="images/product1_1.jpg" alt="Classic Diatomaceous Earth Mat" class="w-full h-64 object-cover cursor-pointer">
+                        <div class="absolute top-4 right-4 bg-primary text-white text-sm font-medium py-1 px-3 rounded-full">
+                            Best Seller
+                        </div>
+                        <!-- 缩略图导航 -->
+                        <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 bg-white/90 rounded-full p-2">
+                            <button onclick="changeProductImage('product1', 1)" class="w-3 h-3 rounded-full bg-primary"></button>
+                            <button onclick="changeProductImage('product1', 2)" class="w-3 h-3 rounded-full bg-gray-300 hover:bg-primary/50"></button>
+                            <button onclick="changeProductImage('product1', 3)" class="w-3 h-3 rounded-full bg-gray-300 hover:bg-primary/50"></button>
+                            <button onclick="changeProductImage('product1', 4)" class="w-3 h-3 rounded-full bg-gray-300 hover:bg-primary/50"></button>
+                            <button onclick="changeProductImage('product1', 5)" class="w-3 h-3 rounded-full bg-gray-300 hover:bg-primary/50"></button>
+                            <button onclick="changeProductImage('product1', 6)" class="w-3 h-3 rounded-full bg-gray-300 hover:bg-primary/50"></button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Classic Diatomaceous Earth Mat</h3>
+                        <p class="text-gray-600">Simple design, super water absorption, suitable for various bathroom styles</p>
+                    </div>
+                </div>
+                
+                <!-- 产品卡片 2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg hover-lift">
+                    <div class="relative">
+                        <img id="product2-image" src="images/product2_1.jpg" alt="Large Diatomaceous Earth Mat" class="w-full h-64 object-cover cursor-pointer">
+                        <div class="absolute top-4 right-4 bg-accent text-white text-sm font-medium py-1 px-3 rounded-full">
+                            New Arrival
+                        </div>
+                        <!-- 缩略图导航 -->
+                        <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 bg-white/90 rounded-full p-2">
+                            <button onclick="changeProductImage('product2', 1)" class="w-3 h-3 rounded-full bg-primary"></button>
+                            <button onclick="changeProductImage('product2', 2)" class="w-3 h-3 rounded-full bg-gray-300 hover:bg-primary/50"></button>
+                            <button onclick="changeProductImage('product2', 3)" class="w-3 h-3 rounded-full bg-gray-300 hover:bg-primary/50"></button>
+                            <button onclick="changeProductImage('product2', 4)" class="w-3 h-3 rounded-full bg-gray-300 hover:bg-primary/50"></button>
+                            <button onclick="changeProductImage('product2', 5)" class="w-3 h-3 rounded-full bg-gray-300 hover:bg-primary/50"></button>
+                            <button onclick="changeProductImage('product2', 6)" class="w-3 h-3 rounded-full bg-gray-300 hover:bg-primary/50"></button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Large Diatomaceous Earth Mat</h3>
+                        <p class="text-gray-600">Extra large size, family sharing, suitable for spacious bathrooms</p>
+                    </div>
+                </div>
+                
+                <!-- 产品卡片 3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg hover-lift">
+                    <div class="relative">
+                        <img id="product3-image" src="images/product3_1.jpg" alt="Patterned Diatomaceous Earth Mat" class="w-full h-64 object-cover cursor-pointer">
+                        <!-- 缩略图导航 -->
+                        <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 bg-white/90 rounded-full p-2">
+                            <button onclick="changeProductImage('product3', 1)" class="w-3 h-3 rounded-full bg-primary"></button>
+                            <button onclick="changeProductImage('product3', 2)" class="w-3 h-3 rounded-full bg-gray-300 hover:bg-primary/50"></button>
+                            <button onclick="changeProductImage('product3', 3)" class="w-3 h-3 rounded-full bg-gray-300 hover:bg-primary/50"></button>
+                            <button onclick="changeProductImage('product3', 4)" class="w-3 h-3 rounded-full bg-gray-300 hover:bg-primary/50"></button>
+                            <button onclick="changeProductImage('product3', 5)" class="w-3 h-3 rounded-full bg-gray-300 hover:bg-primary/50"></button>
+                            <button onclick="changeProductImage('product3', 6)" class="w-3 h-3 rounded-full bg-gray-300 hover:bg-primary/50"></button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Patterned Diatomaceous Earth Mat</h3>
+                        <p class="text-gray-600">Beautiful pattern design, combining practicality with aesthetics</p>
+                    </div>
+                </div>
+            </div>
+            
+
+        </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(2rem,4vw,3rem)] font-bold text-dark mb-4">Genuine Customer Feedback</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Hear what our customers have to say
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 评价卡片 1 -->
+                <div class="bg-neutral p-8 rounded-xl shadow-sm hover-lift">
+                    <div class="text-accent mb-4">
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">
+                        "This is the best bathroom mat I've ever used! The water absorption speed is amazing, and I no longer have to worry about slippery bathroom floors. The material is also very durable; after several months of use, it still looks like new."
+                    </p>
+                    <div class="flex items-center">
+                        <img src="images/emily_avatar.svg" alt="Emily Johnson Avatar" class="w-12 h-12 rounded-full mr-4">
+                    <div>
+                        <h4 class="font-semibold">Emily Johnson</h4>
+                        <p class="text-sm text-gray-500">Used for 3 months</p>
+                    </div>
+                    </div>
+                </div>
+                
+                <!-- 评价卡片 2 -->
+                <div class="bg-neutral p-8 rounded-xl shadow-sm hover-lift">
+                    <div class="text-accent mb-4">
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">
+                        "Since buying this mat, there's no longer any odor in the bathroom. The quick-drying feature is really great, and it's very easy to clean - just rinse with water. Highly recommended for all families!"
+                    </p>
+                    <div class="flex items-center">
+                        <img src="images/michael_avatar.svg" alt="Michael Smith Avatar" class="w-12 h-12 rounded-full mr-4">
+                    <div>
+                        <h4 class="font-semibold">Michael Smith</h4>
+                        <p class="text-sm text-gray-500">Used for 6 months</p>
+                    </div>
+                    </div>
+                </div>
+                
+                <!-- 评价卡片 3 -->
+                <div class="bg-neutral p-8 rounded-xl shadow-sm hover-lift">
+                    <div class="text-accent mb-4">
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star-half-o" aria-hidden="true"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">
+                        "The design is simple and elegant, matching perfectly with my Nordic-style bathroom. Most importantly, it's safe - the elderly in my family no longer worry about slipping while bathing. Great value for money, worth buying!"
+                    </p>
+                    <div class="flex items-center">
+                        <img src="images/sarah_avatar.svg" alt="Sarah Williams Avatar" class="w-12 h-12 rounded-full mr-4">
+                    <div>
+                        <h4 class="font-semibold">Sarah Williams</h4>
+                        <p class="text-sm text-gray-500">Used for 1 month</p>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Story -->
+    <section id="about" class="py-20 bg-secondary">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <img src="images/brand-story.svg" alt="Brand Story" class="w-full h-auto rounded-xl shadow-lg">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-[clamp(2rem,4vw,3rem)] font-bold text-dark mb-6">Our Brand Story</h2>
+                    <p class="text-gray-600 mb-6">
+                        Horizon Home was born from a simple yet important idea: to create a healthier and more comfortable home experience. Our founders were deeply troubled by issues such as dampness, mold, and slipping when using traditional bathroom mats.
+                    </p>
+                    <p class="text-gray-600 mb-6">
+                        Through in-depth research, we discovered diatomite, this amazing natural material, and applied it to the manufacturing of bathroom mats. After numerous experiments and improvements, we finally developed diatomaceous earth mats that combine practicality and aesthetics.
+                    </p>
+                    <p class="text-gray-600 mb-8">
+                        Horizon Home has become a leading brand in the field of diatomaceous earth mats, with products exported to many countries worldwide, bringing dry and safe bathroom experiences to countless families.
+                    </p>
+                    <a href="#contact" class="inline-block px-8 py-4 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-all shadow-lg hover:shadow-xl">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(2rem,4vw,3rem)] font-bold text-dark mb-4">Contact Us</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    If you have any questions or suggestions, please feel free to contact us anytime
+                </p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-neutral p-8 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-bold mb-6">Contact Information</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <div class="w-10 h-10 bg-primary/10 text-primary rounded-full flex items-center justify-center mr-4 mt-1">
+                                <i class="fa fa-map-marker" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Address</h4>
+                                <p class="text-gray-600">Jiangdong Street, Yiwu City, Zhejiang Province</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-10 h-10 bg-primary/10 text-primary rounded-full flex items-center justify-center mr-4 mt-1">
+                                <i class="fa fa-phone" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Phone</h4>
+                                <p class="text-gray-600">19911217401</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-10 h-10 bg-primary/10 text-primary rounded-full flex items-center justify-center mr-4 mt-1">
+                                <i class="fa fa-envelope" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Email</h4>
+                                <p class="text-gray-600">cassielu214@gmail.com</p>
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <!-- Social Media -->
+                    <div class="mt-8">
+                        <h3 class="text-xl font-bold mb-6">Follow Us</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-12 h-12 bg-primary/10 text-primary rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-weixin text-xl" aria-hidden="true"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-primary/10 text-primary rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-weibo text-xl" aria-hidden="true"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-primary/10 text-primary rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-instagram text-xl" aria-hidden="true"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-primary/10 text-primary rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-youtube-play text-xl" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Frequently Asked Questions -->
+    <section class="py-20 bg-neutral">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(2rem,4vw,3rem)] font-bold text-dark mb-4">Frequently Asked Questions</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Here are some common questions and answers from our users
+                </p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto space-y-4">
+                <!-- FAQ 项目 -->
+                <div class="faq-item bg-white p-6 rounded-xl shadow-sm">
+                    <button class="faq-toggle w-full flex justify-between items-center text-left">
+                        <span class="font-semibold text-lg">How to clean diatomaceous earth mats?</span>
+                        <i class="fa fa-plus text-primary transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden mt-4 text-gray-600">
+                        <p>Cleaning diatomaceous earth mats is very simple - just rinse the surface with water and let it air dry naturally. For stubborn stains, you can gently scrub with a soft brush. Avoid using strong cleaning agents to prevent damage to the mat surface.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item bg-white p-6 rounded-xl shadow-sm">
+                    <button class="faq-toggle w-full flex justify-between items-center text-left">
+                        <span class="font-semibold text-lg">What is the service life of the mats?</span>
+                        <i class="fa fa-plus text-primary transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden mt-4 text-gray-600">
+                        <p>Under normal use and proper maintenance, Horizon diatomaceous earth mats can last 1-2 years. The service life will be affected by factors such as frequency of use, cleaning methods, and environmental humidity.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item bg-white p-6 rounded-xl shadow-sm">
+                    <button class="faq-toggle w-full flex justify-between items-center text-left">
+                        <span class="font-semibold text-lg">Will the mats fade?</span>
+                        <i class="fa fa-plus text-primary transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden mt-4 text-gray-600">
+                        <p>Horizon mats use high-quality pigments and special processes, ensuring good color fastness. They won't fade easily under normal use, but long-term exposure to sunlight may cause slight color changes. We recommend avoiding prolonged direct sunlight.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item bg-white p-6 rounded-xl shadow-sm">
+                    <button class="faq-toggle w-full flex justify-between items-center text-left">
+                        <span class="font-semibold text-lg">Which floor types are suitable for these mats?</span>
+                        <i class="fa fa-plus text-primary transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden mt-4 text-gray-600">
+                        <p>Our mats are suitable for various bathroom floors, including tiles, marble, wooden floors, etc. The non-slip bottom design can effectively prevent the mat from sliding, ensuring safe use.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item bg-white p-6 rounded-xl shadow-sm">
+                    <button class="faq-toggle w-full flex justify-between items-center text-left">
+                        <span class="font-semibold text-lg">How to store unused mats?</span>
+                        <i class="fa fa-plus text-primary transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden mt-4 text-gray-600">
+                        <p>When not in use, please ensure the mat is completely dry, then store it in a well-ventilated and dry place. Avoid folding or applying heavy pressure to prevent deformation. We recommend flat storage or hanging storage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <!-- Brand Information -->
+                <div>
+                    <a href="#" class="text-2xl font-bold flex items-center space-x-2 mb-6">
+                        <i class="fa fa-leaf" aria-hidden="true"></i>
+                        <span>Horizon Home</span>
+                    </a>
+                    <p class="text-gray-400 mb-6">
+                        Creating a healthier, more comfortable home experience for you, starting with changing the quality of life from the bathroom.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-weixin text-xl" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-weibo text-xl" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-instagram text-xl" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-youtube-play text-xl" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#products" class="text-gray-400 hover:text-white transition-colors">Products</a></li>
+                        <li><a href="#features" class="text-gray-400 hover:text-white transition-colors">Features</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Customer Service -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Customer Service</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Return Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Shipping Information</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Payment Methods</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Subscribe -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Subscribe to Us</h4>
+                    <p class="text-gray-400 mb-4">
+                        Subscribe to our email to get the latest product information and promotions.
+                    </p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email address" class="px-4 py-3 rounded-l-lg w-full focus:outline-none text-dark">
+                        <button type="submit" class="bg-primary px-4 py-3 rounded-r-lg hover:bg-primary/90 transition-colors">
+                            <i class="fa fa-paper-plane" aria-hidden="true"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500">
+                <p>&copy; 2024 Horizon Home. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all z-50">
+        <i class="fa fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

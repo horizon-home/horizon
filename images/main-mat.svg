@@ -1,0 +1,69 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景 -->
+  <rect width="800" height="600" fill="#F8F9FA"/>
+  
+  <!-- 光源效果 -->
+  <circle cx="400" cy="200" r="300" fill="#FFFFFF" opacity="0.6"/>
+  
+  <!-- 主产品 - 硅藻土地垫 -->
+  <g transform="translate(100, 150)">
+    <!-- 地垫主体 -->
+    <rect x="0" y="0" width="600" height="300" rx="10" ry="10" fill="#7B8794" stroke="#5F6B77" stroke-width="2">
+      <filter id="matTexture">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="5"/>
+        <feDisplacementMap in="SourceGraphic" scale="5"/>
+      </filter>
+    </rect>
+    
+    <!-- 纹理效果 -->
+    <rect x="0" y="0" width="600" height="300" rx="10" ry="10" fill="none" stroke="#6C757D" stroke-width="0.5" filter="url(#matTexture)" opacity="0.5"/>
+    
+    <!-- 细微纹理 -->
+    <rect x="50" y="50" width="500" height="200" fill="none" stroke="#86939E" stroke-width="0.3" opacity="0.3"/>
+    <rect x="75" y="75" width="450" height="150" fill="none" stroke="#86939E" stroke-width="0.3" opacity="0.3"/>
+    
+    <!-- 吸水效果演示 - 水滴 -->
+    <circle cx="200" cy="200" r="15" fill="#4A6FA5" opacity="0.7">
+      <animate attributeName="r" values="15; 5; 0" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7; 0.3; 0" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- 吸水扩散效果 -->
+    <circle cx="200" cy="200" r="15" fill="none" stroke="#4A6FA5" stroke-width="1.5" opacity="0.6">
+      <animate attributeName="r" values="15; 40" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6; 0" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- 光泽效果 -->
+    <rect x="50" y="50" width="500" height="50" rx="2" ry="2" fill="#FFFFFF" opacity="0.1"/>
+    
+    <!-- 品牌标志 -->
+    <text x="300" y="170" font-family="Arial, sans-serif" font-size="36" font-weight="bold" text-anchor="middle" fill="#F8F9FA" opacity="0.9">Dorai Home</text>
+    <text x="300" y="210" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#F8F9FA" opacity="0.7">硅藻土地垫</text>
+  </g>
+  
+  <!-- 装饰元素 - 小水滴 -->
+  <circle cx="450" cy="480" r="8" fill="#4A6FA5" opacity="0.8">
+    <animate attributeName="cy" values="480; 500" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.8; 0" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="500" cy="470" r="6" fill="#4A6FA5" opacity="0.8">
+    <animate attributeName="cy" values="470; 495" dur="2.3s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.8; 0" dur="2.3s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="550" cy="485" r="7" fill="#4A6FA5" opacity="0.8">
+    <animate attributeName="cy" values="485; 510" dur="1.8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.8; 0" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- 产品特点标签 -->
+  <g transform="translate(580, 100)">
+    <rect x="0" y="0" width="150" height="40" rx="20" ry="20" fill="#F8F9FA" stroke="#4A6FA5" stroke-width="2" opacity="0.9"/>
+    <text x="75" y="25" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#4A6FA5">3秒速干</text>
+  </g>
+  
+  <g transform="translate(600, 160)">
+    <rect x="0" y="0" width="150" height="40" rx="20" ry="20" fill="#F8F9FA" stroke="#4A6FA5" stroke-width="2" opacity="0.9"/>
+    <text x="75" y="25" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#4A6FA5">防霉防菌</text>
+  </g>
+</svg>

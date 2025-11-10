@@ -1,0 +1,118 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景 -->
+  <rect width="800" height="600" fill="#F8F9FA"/>
+  
+  <!-- 标题 -->
+  <text x="400" y="60" font-family="Arial, sans-serif" font-size="32" font-weight="bold" text-anchor="middle" fill="#4A6FA5">天然硅藻土技术</text>
+  <line x1="300" y1="80" x2="500" y2="80" stroke="#4A6FA5" stroke-width="2"/>
+  
+  <!-- 主要内容区 -->
+  <g transform="translate(100, 120)">
+    <!-- 左侧：硅藻土分子结构 -->
+    <g transform="translate(50, 50)">
+      <text x="150" y="-20" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#343A40">分子结构</text>
+      
+      <!-- 分子结构表示 -->
+      <g>
+        <!-- 中心结构 -->
+        <circle cx="150" cy="150" r="100" fill="none" stroke="#4A6FA5" stroke-width="1.5" opacity="0.6"/>
+        
+        <!-- 多孔结构表示 -->
+        <circle cx="100" cy="100" r="20" fill="#4A6FA5" opacity="0.1" stroke="#4A6FA5" stroke-width="1"/>
+        <circle cx="200" cy="100" r="15" fill="#4A6FA5" opacity="0.1" stroke="#4A6FA5" stroke-width="1"/>
+        <circle cx="150" cy="180" r="25" fill="#4A6FA5" opacity="0.1" stroke="#4A6FA5" stroke-width="1"/>
+        <circle cx="80" cy="180" r="12" fill="#4A6FA5" opacity="0.1" stroke="#4A6FA5" stroke-width="1"/>
+        <circle cx="220" cy="180" r="18" fill="#4A6FA5" opacity="0.1" stroke="#4A6FA5" stroke-width="1"/>
+        <circle cx="120" cy="200" r="15" fill="#4A6FA5" opacity="0.1" stroke="#4A6FA5" stroke-width="1"/>
+        <circle cx="180" cy="200" r="10" fill="#4A6FA5" opacity="0.1" stroke="#4A6FA5" stroke-width="1"/>
+        
+        <!-- 连接线条 -->
+        <line x1="100" y1="100" x2="150" y2="150" stroke="#4A6FA5" stroke-width="1" opacity="0.5"/>
+        <line x1="200" y1="100" x2="150" y2="150" stroke="#4A6FA5" stroke-width="1" opacity="0.5"/>
+        <line x1="150" y1="180" x2="150" y2="150" stroke="#4A6FA5" stroke-width="1" opacity="0.5"/>
+        <line x1="80" y1="180" x2="150" y2="150" stroke="#4A6FA5" stroke-width="1" opacity="0.5"/>
+        <line x1="220" y1="180" x2="150" y2="150" stroke="#4A6FA5" stroke-width="1" opacity="0.5"/>
+        
+        <!-- 小型孔结构 -->
+        <circle cx="130" cy="130" r="5" fill="#4A6FA5" opacity="0.2"/>
+        <circle cx="170" cy="130" r="4" fill="#4A6FA5" opacity="0.2"/>
+        <circle cx="140" cy="160" r="3" fill="#4A6FA5" opacity="0.2"/>
+        <circle cx="160" cy="160" r="4" fill="#4A6FA5" opacity="0.2"/>
+        <circle cx="120" cy="150" r="3" fill="#4A6FA5" opacity="0.2"/>
+        <circle cx="180" cy="150" r="3" fill="#4A6FA5" opacity="0.2"/>
+      </g>
+      
+      <!-- 说明文字 -->
+      <text x="150" y="320" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#6C757D" width="250">
+        <tspan x="150" dy="0">每克硅藻土拥有</tspan>
+        <tspan x="150" dy="20">数百万个微小孔隙</tspan>
+      </text>
+    </g>
+    
+    <!-- 中间：吸水过程箭头 -->
+    <g transform="translate(350, 150)">
+      <path d="M0,0 C30,-30 60,30 90,0" fill="none" stroke="#4A6FA5" stroke-width="3"/>
+      <polygon points="90,0 80,-10 80,10" fill="#4A6FA5"/>
+      <text x="45" y="-20" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#4A6FA5">吸水过程</text>
+    </g>
+    
+    <!-- 右侧：吸水效果演示 -->
+    <g transform="translate(450, 50)">
+      <text x="150" y="-20" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#343A40">吸水演示</text>
+      
+      <!-- 地垫截面 -->
+      <rect x="50" y="80" width="200" height="150" fill="#7B8794" stroke="#5F6B77" stroke-width="2">
+        <filter id="matTexture2">
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="10"/>
+          <feDisplacementMap in="SourceGraphic" scale="3"/>
+        </filter>
+      </rect>
+      
+      <!-- 吸水效果动画 -->
+      <!-- 水滴 -->
+      <circle cx="150" cy="50" r="12" fill="#4A6FA5">
+        <animate attributeName="cy" values="50; 80" dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1; 0" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      
+      <!-- 吸水痕迹 -->
+      <rect x="100" y="80" width="100" height="20" fill="#4A6FA5" opacity="0.3">
+        <animate attributeName="height" values="20; 60; 100" dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.3; 0.2; 0.1" dur="2s" repeatCount="indefinite"/>
+      </rect>
+      
+      <!-- 说明文字 -->
+      <text x="150" y="320" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#6C757D">
+        <tspan x="150" dy="0">3秒内迅速吸收</tspan>
+        <tspan x="150" dy="20">表面水分</tspan>
+      </text>
+    </g>
+  </g>
+  
+  <!-- 底部特点说明 -->
+  <g transform="translate(100, 450)">
+    <rect x="0" y="0" width="600" height="100" rx="10" ry="10" fill="#F4F9FD" stroke="#4A6FA5" stroke-width="1" opacity="0.8"/>
+    
+    <text x="300" y="30" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#4A6FA5">核心优势</text>
+    
+    <g transform="translate(50, 50)">
+      <circle cx="15" cy="15" r="15" fill="#4A6FA5" opacity="0.2"/>
+      <text x="40" y="20" font-family="Arial, sans-serif" font-size="14" fill="#343A40">天然环保材质</text>
+    </g>
+    
+    <g transform="translate(200, 50)">
+      <circle cx="15" cy="15" r="15" fill="#4A6FA5" opacity="0.2"/>
+      <text x="40" y="20" font-family="Arial, sans-serif" font-size="14" fill="#343A40">超强吸水能力</text>
+    </g>
+    
+    <g transform="translate(350, 50)">
+      <circle cx="15" cy="15" r="15" fill="#4A6FA5" opacity="0.2"/>
+      <text x="40" y="20" font-family="Arial, sans-serif" font-size="14" fill="#343A40">快速干燥</text>
+    </g>
+    
+    <g transform="translate(470, 50)">
+      <circle cx="15" cy="15" r="15" fill="#4A6FA5" opacity="0.2"/>
+      <text x="40" y="20" font-family="Arial, sans-serif" font-size="14" fill="#343A40">抑制细菌滋生</text>
+    </g>
+  </g>
+</svg>
